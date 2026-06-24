@@ -11,7 +11,7 @@
         <img class="card-img-top mb-2 show-img" src="<%= listing.image.url %>" alt="list_img" >
         <div class="card-body">
             <p class="card-text">
-                <b>Owned By : <i><%= listing.owner.username %></i></b><br>
+                <b>Owned By : <i><%= listing.owner ? listing.owner.username : "StayIn Host" %></i></b><br>
                 <%= listing.description %> <br>
                     &#8377; <%= listing.price.toLocaleString("en-IN") %> <br> <!--  -->
                 <%= listing.location %> <br>
@@ -19,7 +19,7 @@
             </p>
         </div>
     </div>
-    <% if (currentUser && listing.owner._id.equals(currentUser._id)) { %>
+    <% if (currentUser && listing.owner && listing.owner._id.equals(currentUser._id)) { %>
         <div class="col-10 offset-1 mt-1 mb-2">
             <div class="btns">
                 <a href="/listings/edit/<%= listing.id %>">
