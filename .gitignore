@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.local
+
+# logs
+*.log
+npm-debug.log*
+
+# os files
+.DS_Store
